@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <title>Register Issue</title>
+
+    <!-- Bootstrap -->
+    <link rel="stylesheet" href="https://maxcdn.bootstrapcdn.com/bootstrap/3.4.1/css/bootstrap.min.css">
+
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="/static/style.css">
+
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+</head>
+
+<body class="register-body">
+
+<div class="container">
+    <div class="row">
+        <div class="col-md-8 col-md-offset-2">
+
+            <div class="register-card">
+
+                <div class="text-center">
+                    <h2 class="about-main-title">Register New Complaint</h2>
+                    <p class="about-tagline">
+                        Submit your issue and track its resolution
+                    </p>
+                </div>
+
+                <hr>
+
+               <form method="POST" action="/submit_issue">
+
+                    <!-- Complaint Title -->
+                    <div class="form-group">
+                        <label>Complaint Title</label>
+                        <input type="text" 
+                               name="complaint_title" 
+                               class="form-control custom-input"
+                               placeholder="Enter complaint title" 
+                               required>
+                    </div>
+
+                    <!-- Complaint Description -->
+                    <div class="form-group">
+                        <label>Complaint Description</label>
+                        <textarea name="complaint_description" 
+                                  class="form-control custom-input"
+                                  rows="5"
+                                  placeholder="Describe your issue in detail..."
+                                  required></textarea>
+                    </div>
+
+                    <button type="submit" class="btn btn-success btn-block issue-btn">
+                        Submit Complaint
+                    </button>
+
+                </form>
+
+            </div>
+ <div class="text-center">
+                    <a href="/user" class="btn btn-success about-button">
+                        Back to Home
+                    </a>
+                </div>
+        </div>
+    </div>
+</div>
+
+</body>
+</html>

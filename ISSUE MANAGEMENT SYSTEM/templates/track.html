@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <title>Admin Track Issues</title>
+
+    <!-- Bootstrap -->
+    <link rel="stylesheet" href="https://maxcdn.bootstrapcdn.com/bootstrap/3.4.1/css/bootstrap.min.css">
+
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="/static/style.css">
+
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+</head>
+
+<body class="register-body">
+
+<div class="container">
+    <div class="row">
+        <div class="col-md-10 col-md-offset-1">
+
+            <div class="register-card">
+
+                <div class="text-center">
+                    <h2 class="about-main-title">Admin - Track Issues</h2>
+                    <p class="about-tagline">
+                        View and update user-submitted issues
+                    </p>
+                </div>
+
+                <hr>
+
+                {% if issues %}
+                <table class="table table-bordered table-hover">
+                    <thead>
+                        <tr class="active">
+                            <th>#</th>
+                            <th>User</th>
+                            <th>Title</th>
+                            <th>Description</th>
+                            <th>Status</th>
+                            <th>Action</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        {% for issue in issues %}
+                        <tr>
+                            <td>{{ loop.index }}</td>
+                            <td>{{ issue.user.name }}</td>
+                            <td>{{ issue.title }}</td>
+                            <td>{{ issue.description }}</td>
+                            <td>
+                                {% if issue.status == "Resolved" %}
+                                    <span class="label label-success">Resolved</span>
+                                {% else %}
+                                    <span class="label label-warning">Pending</span>
+                                {% endif %}
+                            </td>
+                            <td>
+                                <form method="POST" action="/update_issue/{{ issue.id }}">
+                                    <select name="status" class="form-control">
+                                        <option value="Pending" {% if issue.status == "Pending" %}selected{% endif %}>Pending</option>
+                                        <option value="Resolved" {% if issue.status == "Resolved" %}selected{% endif %}>Resolved</option>
+                                    </select>
+                                    <br>
+                                    <button type="submit" class="btn btn-primary btn-block btn-sm">Update</button>
+                                </form>
+                            </td>
+                        </tr>
+                        {% endfor %}
+                    </tbody>
+                </table>
+                {% else %}
+                    <div class="text-center">
+                        <h4>No issues submitted yet.</h4>
+                    </div>
+                {% endif %}
+
+<div class="text-center">
+                    <a href="/admin" class="btn btn-success about-button">
+                        Back to Home
+                    </a>
+                </div>
+
+            </div>
+ 
+        </div>
+    </div>
+</div>
+
+</body>
+</html>

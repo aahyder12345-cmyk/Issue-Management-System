@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Issue Management System</title>
+
+    <!-- Bootstrap CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="/static/style.css">
+</head>
+
+
+<body class="main">
+
+<!-- 🔷 Navbar -->
+<nav class="navbar navbar-expand-lg navbar-dark bg-dark">
+    <div class="container">
+        <a class="navbar-brand" href="/">Issue Managment System</a>
+
+        <div class="nav-items">
+            <ul class="navbar-nav ms-auto">
+                <li class="nav-item">
+                    <a class="nav-link" href="/user">Home</a>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link" href="/userabout">About</a>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link" href="/issue">Register Issue</a>
+                </li>
+                 <li class="nav-item">
+                    <a class="nav-link" href="/userread">Already Registered Issues</a>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link" href="/">Log Out</a>
+                </li>
+            </ul>
+        </div>
+    </div>
+</nav>
+
+
+<body class="body"> <!-- Same background class -->
+
+<div class="container">
+    <div class="row">
+        <div class="col-md-10 col-md-offset-1">
+
+            <div class="register-card about-card"> <!-- Same card style as registration -->
+
+                <div class="text-center">
+                    <h1 class="about-main-title">Issue Management System</h1>
+                    <p class="about-tagline">
+                        Simplifying Workplace Issue Tracking & Resolution
+                    </p>
+                </div>
+
+                <hr class="about-divider">
+
+                <div class="row">
+
+                    <div class="col-md-6">
+                        <h3 class="section-title">Our Vision</h3>
+                        <p class="about-text">
+                            We aim to create a transparent and efficient digital 
+                            environment where employees can report issues easily 
+                            and management can resolve them effectively.
+                        </p>
+                    </div>
+
+                    <div class="col-md-6">
+                        <h3 class="section-title">Why This System?</h3>
+                        <p class="about-text">
+                            Manual issue handling causes delays and confusion. 
+                            Our system ensures proper tracking, accountability, 
+                            and organized workflow within the office.
+                        </p>
+                    </div>
+
+                </div>
+
+                <br><br>
+
+                <h3 class="text-center section-title">Core Features</h3>
+
+                <div class="row feature-section">
+
+                    <div class="col-md-4">
+                        <div class="feature-box">
+                            <h4>📌 Easy Reporting</h4>
+                            <p>Submit issues quickly with simple forms.</p>
+                        </div>
+                    </div>
+
+                    <div class="col-md-4">
+                        <div class="feature-box">
+                            <h4>📊 Tracking System</h4>
+                            <p>Monitor issue status in real time.</p>
+                        </div>
+                    </div>
+
+                    <div class="col-md-4">
+                        <div class="feature-box">
+                            <h4>🔐 Secure Access</h4>
+                            <p>Separate login for Admin and Users.</p>
+                        </div>
+                    </div>
+
+                </div>
+
+                <div class="text-center">
+                    <a href="/user" class="btn btn-success about-button">
+                        Back to Home
+                    </a>
+                </div>
+
+            </div>
+
+        </div>
+    </div>
+</div>
+
+  
+<footer class="bg-dark text-white text-center p-3 mt-5">
+    <p>© 2026 Issue Management System | Made with Flask</p>
+</footer>
+
+<!-- Bootstrap JS -->
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+
+</body>
+</html>
